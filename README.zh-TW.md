@@ -2,37 +2,34 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-這是一個用於運動數據分析、AI 學習與勝率系統維護的 Codex Skill。
+這是一個用於安全維護整個 `D:\專案` 工作區的 Codex Skill。
 
-本 Skill 適合維護以 Python、FastAPI、SQLite、前端 HTML/CSS/JavaScript、DeepSeek 學習、推薦安全閘與桌面版封裝組成的 MLB/NBA 勝率分析專案。
+它不只服務 MLB。它涵蓋 MLB/NBA 勝率分析、LINE 服務、打卡、排班、派班、短網址、論壇、記帳桌面版、購物車、官網、問題回報、Node/Express/SQLite 網站、DeepSeek 學習、服務啟停腳本，以及可公開上傳 GitHub 的 Skill 文件。
 
 ## 這個 Skill 能做什麼
 
-- 修改前先讀取專案交接文件，避免重複踩坑。
-- 協助檢查 MLB/NBA 預測邏輯、信心等級、Edge、EV 與投注等級規則。
-- 保護開賽前分析快照，避免賽後資料覆蓋歷史推薦。
-- 指引 DeepSeek 學習整合，但不讓 AI 直接覆蓋主模型。
-- 記錄高信心與可投注推薦的安全閘規則。
-- 提供後端、前端 JavaScript、DeepSeek 與服務健康狀態的驗證流程。
-- 內建安全的專案健康檢查腳本，只檢查關鍵檔案與資料庫統計，不輸出機密。
+- 修改前先確認真正要處理的專案資料夾。
+- 協助讀取交接檔、README、package.json、功能邏輯文件。
+- 維護 Python/FastAPI 分析系統與 Node/Express/SQLite 網站。
+- 保護 `.env`、API Key、管理員密碼、SQLite 資料內容、logs、私人截圖。
+- 指引 DeepSeek 學習與模型安全，不讓 AI 未經樣本門檻直接覆蓋主模型。
+- 支援服務啟動/關閉、Cloudflare tunnel、桌面版/Electron、UI 修正、GitHub Skill 發布。
+- 內建安全健康檢查腳本，只輸出中繼資訊，不輸出機密。
 
-## 主要能力
+## 涵蓋範圍
 
-| 區域 | 能力 |
+| 區域 | 範例 |
 | --- | --- |
-| 主模型 | 檢查勝率、信心、Edge、EV 與推薦邏輯 |
-| 快照鎖定 | 保留最後一次開賽前分析快照 |
-| 安全閘 | 降級高風險的高信心可投注推薦 |
-| DeepSeek 學習 | 追蹤賽後歸因、偏差類型、模型用量與 Token 成本 |
-| 智能引擎 | 以樣本數、穩定性與回滾規則限制本地校正 |
-| 後台管理 | 維護最高權限控制、維護模式與 DeepSeek 設定 |
-| 即時比分 | 將比分更新與預測重算分開處理 |
-| 桌面版 | 網頁版穩定後同步桌面版行為 |
-| 文件交接 | 保持交接檔、功能總覽與邏輯整理一致 |
+| 分析系統 | MLB/NBA 勝率、DeepSeek 學習、快照、安全閘 |
+| 網站系統 | LINE、打卡、排班、派班、短網址、論壇、官網、購物車 |
+| 桌面版 | 記帳 Electron、MLB 桌面版同步 |
+| 資料庫 | SQLite 結構檢查、遷移、備份安全 |
+| 維運 | 一鍵啟停、Cloudflare tunnel、port/process 檢查 |
+| 發布 | 可公開的 Skill 文件與安全腳本 |
 
 ## 安裝方式
 
-把這個 repository clone 到你的 Codex skills 資料夾：
+把 repository clone 到 Codex skills 資料夾：
 
 ```powershell
 git clone https://github.com/white05058/white-analytics-skill.git "$env:USERPROFILE\.codex\skills\white-analytics-skill"
@@ -55,22 +52,26 @@ git clone https://github.com/white05058/white-analytics-skill.git "$env:USERPROF
 請 Codex 使用這個 Skill：
 
 ```text
-Use $white-analytics-skill to inspect my MLB/NBA win-rate analysis project and verify the model safety rules.
+Use $white-analytics-skill to inspect my D:\專案 workspace and safely update the target project.
 ```
 
 範例任務：
 
-- 檢查高信心推薦為什麼表現變差。
-- 檢查 DeepSeek 學習與 Token 紀錄邏輯。
-- 確認賽後分析不會覆蓋開賽前快照。
-- 安全地新增最高權限專用按鈕或設定。
-- 部署前執行專案健康檢查。
+- 檢查某個 Node/SQLite 網站為什麼變慢。
+- 修正 UI 斷版，但不改動功能邏輯。
+- 檢查 MLB/NBA 模型安全與 DeepSeek 學習門檻。
+- 新增最高權限按鈕並驗證後端權限。
+- 整理可公開上傳 GitHub 的 Skill 文件。
+- 啟動或關閉服務，同時避免誤殺其他程式。
 
 ## 內含檔案
 
 ```text
 SKILL.md
 agents/openai.yaml
+references/workspace-projects.md
+references/web-node-sqlite.md
+references/service-operations.md
 references/deepseek-and-ai.md
 references/model-and-snapshots.md
 references/project-map.md
@@ -83,17 +84,16 @@ scripts/project_health.py
 執行：
 
 ```powershell
-python .\scripts\project_health.py "D:\專案\MLB"
+python .\scripts\project_health.py "D:\專案"
 ```
 
-腳本會輸出安全的專案快照：
+腳本會輸出安全資訊：
 
-- 重要檔案是否存在。
-- SQLite journal mode。
-- 指定資料表筆數。
-- 建議驗證命令。
-
-它不會輸出 API Key、密碼或使用者機密。
+- 專案資料夾。
+- package 名稱與 scripts 名稱。
+- `.env` 或資料庫檔案是否存在，但不輸出內容。
+- 根目錄一鍵啟停腳本。
+- 如果針對 `D:\專案\MLB` 執行，會輸出 MLB 專案關鍵檔案狀態。
 
 ## 安全提醒
 
@@ -103,10 +103,9 @@ python .\scripts\project_health.py "D:\專案\MLB"
 - API Key
 - 管理員密碼
 - SQLite 資料庫檔案
-- `*.sqlite3-wal`
-- `*.sqlite3-shm`
+- `*.db-wal`、`*.db-shm`、`*.sqlite3-wal`、`*.sqlite3-shm`
 - logs
 - 私人截圖
 - build/dist 輸出
 
-這個 Skill 是系統維護與模型安全輔助工具，不保證投注結果，也不應被視為財務建議。
+這個 Skill 是維運、開發、AI 輔助與交接工具，不保證預測或投注結果，也不是財務建議。

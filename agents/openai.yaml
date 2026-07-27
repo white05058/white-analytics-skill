@@ -1,4 +1,4 @@
 interface:
-  display_name: "White Analytics Skill"
-  short_description: "Maintain MLB/NBA analytics safely."
-  default_prompt: "Use $white-analytics-skill to inspect, modify, validate, and document a sports analytics win-rate project."
+  display_name: "White Project Ops"
+  short_description: "Operate White workspace projects safely."
+  default_prompt: "Use $white-analytics-skill to inspect, modify, validate, and document a White workspace project under D:\\專案 without exposing secrets."

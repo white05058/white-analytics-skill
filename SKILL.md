@@ -1,93 +1,131 @@
 ---
 name: white-analytics-skill
-description: Maintain, audit, and extend a Python/FastAPI MLB/NBA win-rate analysis project with SQLite, frontend HTML/CSS/JS, DeepSeek learning, snapshot locking, recommendation safety gates, admin-only tools, desktop packaging, and verification workflows. Use when working on this project or a similar sports prediction site, especially for model logic, high-confidence recommendations, DeepSeek/API learning, live scores, maintenance mode, stats, deployment checks, or handoff documentation.
+description: Maintain, audit, extend, document, and safely operate the full White workspace under D:\專案, including Node/Express/SQLite sites, Python/FastAPI MLB/NBA analytics, LINE services, attendance, scheduling, dispatch, short URL, forum, ledger/Electron, shopping cart, official site, Cloudflare tunnel scripts, DeepSeek learning, admin tools, UI fixes, service startup/shutdown, GitHub publishing, and handoff documentation. Use when working on any White project folder, cross-project service operation, database-backed web app, analytics model logic, AI learning workflow, deployment check, or project Skill packaging.
 ---
 
-# MLB Winrate Ops
+# White Project Ops
 
 ## Operating Stance
 
-Treat this as an operations and model-safety skill for a sports analytics web app, not a betting oracle. Challenge unsafe or statistically weak changes. Keep the main model, AI learning layer, and recommendation safety layer separated.
+Treat `D:\專案` as a multi-project production workspace, not a single MLB repository. Start by locating the exact project folder, reading its local README/handoff notes when present, and separating user-visible behavior from service, database, AI, and documentation changes.
+
+Be direct when a request is unsafe or logically weak. Preserve data, secrets, and historical records. Prefer small verified changes over broad rewrites.
 
 Before edits:
 
-1. Confirm the active project root and avoid legacy paths.
-2. Read the project handoff file and current logic notes.
-3. Identify whether the request affects model logic, AI learning, UI, auth/admin, desktop packaging, or docs.
-4. Preserve pregame snapshot integrity.
+1. Confirm the active root and target project folder.
+2. Inspect the local structure with `rg --files`, `Get-ChildItem`, and package/framework files.
+3. Read project-specific handoff or README files before changing logic.
+4. Identify whether the task affects UI, backend routes, database, auth, AI, desktop packaging, service scripts, or docs.
+5. Never publish `.env`, databases, WAL/SHM files, logs, credentials, or private screenshots.
 
 After edits:
 
-1. Run the smallest useful validation set.
-2. Update the handoff/logic documentation for major behavior changes.
-3. Report what changed, what was verified, and what remains intentionally untouched.
+1. Run the smallest useful validation for the touched stack.
+2. Check syntax before restarting services.
+3. Update handoff/function docs for major behavior changes.
+4. Report completed code, documentation-only changes, and remaining TODOs separately.
+
+## Workspace Map
+
+Load `references/workspace-projects.md` when you need the project list or domain map.
+
+| Folder | Main capability | Typical stack |
+| --- | --- | --- |
+| `MLB` | MLB/NBA win-rate analytics, DeepSeek learning, admin tools, desktop build | Python, FastAPI, SQLite, HTML/CSS/JS |
+| `LINE` | LINE/date logging service | Node, Express, EJS, better-sqlite3 |
+| `打卡` | Attendance and clock-in system | Node, Express, SQLite, Excel export |
+| `排班` | Scheduling system | Node, Express, EJS, SQLite |
+| `派班` | Dispatch guide / dispatch UI | Node, Express, sql.js, static frontend |
+| `短網址` | Short URL / redirect service | Node, Express, SQLite |
+| `論壇` | Forum/community site | Node, Express, EJS, sessions, SQLite |
+| `記帳` | Ledger desktop app | Electron, better-sqlite3, xlsx |
+| `購物車` | Order/cart system | Node, Express, EJS, SQLite |
+| `官網` | Official/coupon site | Node, Express, SQLite, security middleware |
+| `安鑫` | Management web app | Node, Express, EJS, SQLite |
+| `凌新` | Computer store/service site | Node server |
+| `問題回報` | Work portal / issue reporting | Node, Express, Socket.IO, SQLite |
+| `文本` | Care text generator / Vite frontend | Vite |
+
+Top-level `D:\專案` scripts start/stop multiple services and Cloudflare tunnel. Treat them as operational controls and inspect process command lines before killing anything.
 
 ## Function Annotations
 
-| Function area | Purpose | Key guardrail |
+| Skill area | Purpose | Guardrail |
 | --- | --- | --- |
-| Main model | Compute MLB/NBA probability, Edge, EV, confidence, and bet grade | Do not tune blindly from one bad day |
-| Snapshot locking | Preserve the last valid pregame analysis | Never overwrite with in-game or postgame data |
-| Recommendation safety gate | Downgrade risky high-confidence bettable picks | Prefer fewer recommendations over thin false confidence |
-| DeepSeek learning | Do postgame attribution, bias labels, token accounting | Do not directly modify recommendations |
-| Adaptive engine | Future local correction based on completed samples | Enable only after sample gates and rollback rules |
-| Admin tools | Manage accounts, maintenance mode, stats, DeepSeek settings | Highest privilege only for sensitive controls |
-| Live scores | Display inning scores and current offense/defense hints | Treat scores as status data, not model re-analysis |
-| Desktop app | Mirror stable web behavior into pywebview/PyInstaller | Update after web version stabilizes |
-| Documentation | Preserve handoff continuity across conversations | Document completed code versus planned work |
+| Project discovery | Identify the exact app, stack, entrypoint, and data files | Do not assume all folders are MLB |
+| Node/Express apps | Maintain routes, EJS/static UI, sessions, uploads, SQLite access | Do not print secrets or raw user records |
+| FastAPI analytics | Maintain MLB/NBA model, DeepSeek, stats, live score, admin tools | Preserve pregame snapshot rules |
+| SQLite systems | Inspect schema/counts, migrations, WAL mode, backups | Avoid destructive migration without backup |
+| UI refinement | Fix layout, light luxury style, responsive states, buttons | Preserve existing functions unless asked |
+| Auth/admin | Highest-role controls, maintenance mode, account tools | UI hiding is not authorization |
+| DeepSeek/AI | Learning queue, token ledger, model routing, safety gates | AI observes and explains before it controls |
+| Desktop apps | Electron or packaged desktop sync with stable web behavior | Update desktop after web behavior is verified |
+| Service ops | Start/stop wrappers, Cloudflare tunnel, port checks | Stop wrappers and children, not unrelated apps |
+| GitHub/Skill publishing | Publish sanitized Skill docs/scripts | Never commit `.env`, DBs, keys, logs, builds |
 
 ## Core Workflow
 
 1. **Context pass**
-   - Read `交接維護檔.txt` first.
-   - Read `網站功能總覽.txt` for feature-level scope.
-   - Read `網站功能邏輯整理.txt` for model and data-flow rules.
-   - For detailed guidance, load only the relevant reference file:
-     - `references/project-map.md`
-     - `references/model-and-snapshots.md`
-     - `references/deepseek-and-ai.md`
-     - `references/validation.md`
+   - For any `D:\專案\MLB` task, read `交接維護檔.txt`, `網站功能總覽.txt`, and `網站功能邏輯整理.txt`.
+   - For other folders, read local `README*`, `package.json`, `.env.example`, and obvious docs.
+   - For full-workspace tasks, read `references/workspace-projects.md`.
 
-2. **Risk classification**
-   - Model/statistics change: inspect `backend/app/services/model.py`, `model_config.py`, `orchestration.py`, `adaptive_engine.py`, and stats services together.
-   - DeepSeek change: inspect `deepseek_settings.py`, `deepseek_learning.py`, admin routes, `/deepseek` template, and `deepseek.js`.
-   - UI change: inspect templates plus matching CSS/JS; verify with syntax checks.
-   - Auth/admin change: inspect auth dependencies and role checks; confirm non-admin hiding is not the only protection.
+2. **Choose the reference**
+   - MLB model/snapshots: `references/model-and-snapshots.md`
+   - DeepSeek/AI learning: `references/deepseek-and-ai.md`
+   - Full workspace map: `references/workspace-projects.md`
+   - Node/SQLite apps: `references/web-node-sqlite.md`
+   - Service start/stop/deploy: `references/service-operations.md`
+   - Validation: `references/validation.md`
 
-3. **Implementation**
-   - Keep edits scoped.
-   - Do not let DeepSeek or adaptive logic directly raise confidence or promote avoid picks.
-   - For high-confidence recommendation issues, prefer safety-gate or reporting changes before model weight changes.
-   - Avoid deleting or rewriting locked historical snapshots.
+3. **Implement conservatively**
+   - Follow the local app's existing style.
+   - Keep model logic, AI learning, safety gates, and UI reporting separated.
+   - Use structured APIs/parsers over ad hoc string edits where practical.
+   - Do not rewrite unrelated projects while fixing one project.
 
-4. **Validation**
-   - Run `python -m compileall -q backend\app`.
-   - Run `python backend\scripts\verify_backend.py`.
-   - Run JS syntax checks for touched frontend files.
-   - Run `backend\scripts\check_server.cmd` when service state matters.
-   - Use `scripts/project_health.py` from this skill for a quick static readiness snapshot.
+4. **Validate by stack**
+   - Python/FastAPI: `python -m compileall -q backend\app`, project verify scripts.
+   - Node/Express: `npm run` scripts when available, or `node --check` on touched JS.
+   - Vite/frontend: build or syntax checks when dependencies exist.
+   - Electron: check `package.json` scripts before packaging.
+   - Services: check ports/process command lines after restart.
+   - Skill itself: run `quick_validate.py` on the skill folder.
 
-5. **Documentation**
-   - Update `交接維護檔.txt` for major behavior, model, DeepSeek, admin, service, or deployment changes.
-   - Update `網站功能總覽.txt` for user/admin-facing feature changes.
-   - Update `網站功能邏輯整理.txt` for model, data, snapshot, AI, or statistics logic changes.
+5. **Document**
+   - MLB major changes: update `交接維護檔.txt`, `網站功能總覽.txt`, and `網站功能邏輯整理.txt` as appropriate.
+   - Other projects: update the local README/handoff file if one exists, or add a short maintenance note only when useful.
+   - Public Skill changes: update README files in English, Traditional Chinese, and Simplified Chinese.
 
 ## Hard Rules
 
-- Use the current project path; do not fall back to old paths.
-- Do not publish API keys, passwords, SQLite database files, WAL files, local logs, or user records.
-- Do not recalculate postgame analysis as if it were the pregame recommendation.
-- Do not treat one bad day as proof the whole model is broken.
-- Do not let AI learning directly control the steering wheel until sample gates, review, and rollback exist.
-- For GitHub, publish the skill folder and sanitized docs/scripts only.
+- Use `D:\專案` as the workspace root unless the user explicitly selects another root.
+- Do not use the legacy MLB path.
+- Do not expose `.env`, API keys, admin passwords, SQLite files, WAL/SHM files, logs, or private data.
+- Do not treat one bad model day as proof that an entire analytics model is broken.
+- Do not let DeepSeek directly promote recommendations until sample gates, review, and rollback exist.
+- Do not kill broad process names without checking command lines and listener ports.
+- For GitHub, publish only sanitized Skill docs/scripts and public-safe references.
 
 ## Useful Commands
 
 ```powershell
+# Full workspace safe summary
+python D:\專案\MLB\skills\mlb-winrate-ops\scripts\project_health.py D:\專案
+
+# MLB backend checks
 python -m compileall -q backend\app
 python backend\scripts\verify_backend.py
-node --check backend\app\static\js\index.js
-node --check backend\app\static\js\deepseek.js
 backend\scripts\check_server.cmd
-python skills\mlb-winrate-ops\scripts\project_health.py .
+
+# JavaScript syntax checks
+node --check path\to\file.js
+
+# Find project files quickly
+rg --files D:\專案
+
+# Validate this Skill
+$env:PYTHONUTF8='1'
+python C:\Users\N\.codex\skills\.system\skill-creator\scripts\quick_validate.py D:\專案\MLB\skills\mlb-winrate-ops
 ```

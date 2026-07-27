@@ -2,33 +2,30 @@
 
 [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md)
 
-Codex skill for sports analytics, AI learning, and win-rate system operations.
+This is a Codex Skill for safely operating the full White project workspace under `D:\專案`.
 
-This skill is designed for maintaining an MLB/NBA win-rate analysis project built with Python, FastAPI, SQLite, frontend HTML/CSS/JavaScript, DeepSeek learning, recommendation safety gates, and desktop packaging.
+It covers the MLB/NBA analytics system, LINE service, attendance, scheduling, dispatch, short URL, forum, ledger/Electron app, shopping cart, official site, issue reporting, Node/Express/SQLite apps, DeepSeek learning, service scripts, and GitHub-ready Skill documentation.
 
 ## What This Skill Does
 
-- Reads and follows project handoff documents before making changes.
-- Helps audit MLB/NBA prediction logic, confidence levels, Edge, EV, and bet-grade rules.
-- Protects pregame snapshot integrity so postgame data does not rewrite historical recommendations.
-- Guides DeepSeek learning integration without allowing AI to directly overwrite the main model.
-- Documents high-confidence and bettable recommendation safety rules.
-- Provides validation workflows for backend, frontend JavaScript, DeepSeek, and service health.
-- Includes a safe project health script that checks key files and database counts without exposing secrets.
+- Finds the correct project folder before editing.
+- Reads handoff, README, package, and logic files before changing behavior.
+- Maintains Python/FastAPI analytics and Node/Express/SQLite web apps.
+- Protects `.env`, API keys, admin passwords, SQLite DB contents, logs, and private screenshots.
+- Guides DeepSeek learning and model-safety work without letting AI blindly overwrite the main model.
+- Supports service start/stop checks, Cloudflare tunnel operations, desktop/Electron packaging, UI fixes, and GitHub Skill publishing.
+- Provides a safe health script that reports metadata only.
 
-## Main Skill Capabilities
+## Covered Project Areas
 
-| Area | Capability |
+| Area | Examples |
 | --- | --- |
-| Main model | Inspect probability, confidence, Edge, EV, and recommendation logic |
-| Snapshot locking | Preserve the final pregame analysis snapshot |
-| Safety gate | Downgrade risky high-confidence bettable picks |
-| DeepSeek learning | Track postgame attribution, bias types, model usage, and token costs |
-| Adaptive engine | Keep local correction gated by sample size, stability, and rollback rules |
-| Admin tools | Maintain highest-permission controls, maintenance mode, and DeepSeek settings |
-| Live scores | Keep score updates separate from prediction recalculation |
-| Desktop app | Synchronize desktop behavior after web changes stabilize |
-| Documentation | Keep handoff, feature overview, and logic notes aligned |
+| Analytics | MLB/NBA win rate, DeepSeek learning, snapshots, recommendation safety |
+| Web apps | LINE, attendance, scheduling, dispatch, short URL, forum, official site, cart |
+| Desktop | Ledger/Electron, MLB desktop sync |
+| Data | SQLite schema checks, migrations, backup-aware changes |
+| Ops | One-click startup/shutdown, Cloudflare tunnel, port/process checks |
+| Publishing | Sanitized Skill docs and helper scripts for GitHub |
 
 ## Install
 
@@ -38,7 +35,7 @@ Clone this repository into your Codex skills folder:
 git clone https://github.com/white05058/white-analytics-skill.git "$env:USERPROFILE\.codex\skills\white-analytics-skill"
 ```
 
-The expected structure is:
+Expected structure:
 
 ```text
 .codex
@@ -50,27 +47,31 @@ The expected structure is:
       └─ scripts
 ```
 
-## How To Use
+## Usage
 
-Ask Codex to use the skill:
+Ask Codex to use the Skill:
 
 ```text
-Use $white-analytics-skill to inspect my MLB/NBA win-rate analysis project and verify the model safety rules.
+Use $white-analytics-skill to inspect my D:\專案 workspace and safely update the target project.
 ```
 
 Example tasks:
 
-- Check why high-confidence recommendations underperformed.
-- Review DeepSeek learning and token accounting logic.
-- Verify that postgame analysis does not overwrite pregame snapshots.
-- Add an admin-only button or setting safely.
-- Run a project health check before deployment.
+- Check why a Node/SQLite site is slow.
+- Fix a UI layout without changing business logic.
+- Audit MLB/NBA model safety and DeepSeek learning gates.
+- Add an admin-only control and verify backend authorization.
+- Package public-safe Skill documentation for GitHub.
+- Stop or restart services without killing unrelated processes.
 
 ## Included Files
 
 ```text
 SKILL.md
 agents/openai.yaml
+references/workspace-projects.md
+references/web-node-sqlite.md
+references/service-operations.md
 references/deepseek-and-ai.md
 references/model-and-snapshots.md
 references/project-map.md
@@ -78,24 +79,23 @@ references/validation.md
 scripts/project_health.py
 ```
 
-## Health Check Script
+## Health Check
 
 Run:
 
 ```powershell
-python .\scripts\project_health.py "D:\專案\MLB"
+python .\scripts\project_health.py "D:\專案"
 ```
 
-The script prints a safe project snapshot:
+The script reports safe metadata:
 
-- important file presence
-- SQLite journal mode
-- selected table counts
-- recommended validation commands
+- Project folders.
+- Package names and script names.
+- Whether `.env` or DB files exist, without printing contents.
+- Top-level startup/shutdown scripts.
+- MLB-specific important files when run against `D:\專案\MLB`.
 
-It does not print API keys, passwords, or user secrets.
-
-## Safety Notes
+## Safety
 
 Do not publish:
 
@@ -103,10 +103,9 @@ Do not publish:
 - API keys
 - admin passwords
 - SQLite database files
-- `*.sqlite3-wal`
-- `*.sqlite3-shm`
+- `*.db-wal`, `*.db-shm`, `*.sqlite3-wal`, `*.sqlite3-shm`
 - logs
 - private screenshots
-- build/dist outputs
+- build/dist output
 
-This skill is an operations and model-safety assistant. It does not guarantee betting results and should not be treated as financial advice.
+This Skill is an operations, maintenance, and AI-assistance guide. It is not financial advice and does not guarantee prediction or betting results.
