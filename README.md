@@ -1,5 +1,7 @@
 # White Analytics Skill
 
+[繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md)
+
 Codex skill for sports analytics, AI learning, and win-rate system operations.
 
 This skill is designed for maintaining an MLB/NBA win-rate analysis project built with Python, FastAPI, SQLite, frontend HTML/CSS/JavaScript, DeepSeek learning, recommendation safety gates, and desktop packaging.
